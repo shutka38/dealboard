@@ -58,11 +58,17 @@
   .price {
     font-size: 40px;
     font-weight: 800;
+    white-space: nowrap;
   }
   .price small {
     font-size: 16px;
     font-weight: 500;
     color: #b8b8c4;
+  }
+  .price-sub {
+    font-size: 15px;
+    color: #b8b8c4;
+    margin-top: 6px;
   }
   .old-price {
     color: #6b6b78;
@@ -205,7 +211,8 @@
 
 <section class="wrap">
   <div class="cta-box">
-    <div class="price"><span class="old-price">1 000 ₽</span>500 ₽ <small>/ первый месяц, дальше 1 000 ₽/мес</small></div>
+    <div class="price"><span class="old-price">1 000&nbsp;₽</span>500&nbsp;₽ <small>/ первый месяц</small></div>
+    <div class="price-sub">дальше&nbsp;1&nbsp;000&nbsp;₽/мес · отмена в&nbsp;один клик</div>
     <div class="limited">Осталось 20 мест из 20</div>
     <!-- ЗАМЕНИТЕ ССЫЛКУ НИЖЕ на вашу ссылку предзаказа (Gumroad / Lemon Squeezy / Boosty) -->
     <a class="btn" href="https://boosty.to/dealboard">Получить скидку 50%</a>
