@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealBoard — не теряй оплаты от брендов</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #0d0d12;
+    color: #ffffff;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== HERO ===== */
+  .hero { padding: 64px 0 40px; text-align: center; }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 45, 85, 0.15);
+    color: #ff2d55;
+    border: 1px solid rgba(255, 45, 85, 0.4);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  h1 .pink { color: #ff2d55; }
+  h1 .cyan { color: #25f4ee; }
+  .sub {
+    font-size: 18px;
+    color: #b8b8c4;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+
+  /* ===== CTA ===== */
+  .cta-box {
+    background: #16161d;
+    border: 1px solid #2a2a35;
+    border-radius: 20px;
+    padding: 32px 24px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .price {
+    font-size: 40px;
+    font-weight: 800;
+  }
+  .price small {
+    font-size: 16px;
+    font-weight: 500;
+    color: #b8b8c4;
+  }
+  .old-price {
+    color: #6b6b78;
+    text-decoration: line-through;
+    font-size: 18px;
+    margin-right: 8px;
+  }
+  .limited {
+    color: #ff2d55;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 8px 0 20px;
+  }
+  .btn {
+    display: block;
+    background: linear-gradient(90deg, #25f4ee, #ff2d55);
+    color: #0d0d12;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-secondary {
+    display: block;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #3a3a48;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .btn-secondary:hover { border-color: #ffffff; }
+  .note { font-size: 13px; color: #6b6b78; margin-top: 12px; }
+
+  /* ===== DEMO BOARD ===== */
+  .board-title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 56px 0 8px;
+  }
+  .board-sub {
+    text-align: center;
+    color: #b8b8c4;
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .col {
+    background: #16161d;
+    border: 1px solid #2a2a35;
+    border-radius: 14px;
+    padding: 12px;
+    min-height: 170px;
+  }
+  .col h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #b8b8c4;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card {
+    background: #22222c;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .card b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .card span { color: #8a8a99; font-size: 12px; }
+  .card.alert { border: 1px solid #ff2d55; }
+  .card.alert span { color: #ff2d55; font-weight: 600; }
+  .card.ok span { color: #25f4ee; }
+
+  /* ===== FEATURES ===== */
+  .features { padding: 56px 0 8px; }
+  .feature {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: #16161d;
+    border: 1px solid #2a2a35;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .feature .emoji { font-size: 24px; }
+  .feature b { display: block; margin-bottom: 4px; font-size: 16px; }
+  .feature p { color: #b8b8c4; font-size: 14px; }
+
+  /* ===== FAQ ===== */
+  .faq { padding: 40px 0 64px; }
+  .faq h2 { font-size: 22px; margin-bottom: 20px; text-align: center; }
+  details {
+    background: #16161d;
+    border: 1px solid #2a2a35;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  summary { font-weight: 600; cursor: pointer; font-size: 15px; }
+  details p { color: #b8b8c4; font-size: 14px; margin-top: 10px; }
+
+  .footer {
+    text-align: center;
+    color: #6b6b78;
+    font-size: 13px;
+    padding: 24px 0 40px;
+  }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 26px; }
+    .board { grid-template-columns: 1fr; }
+    .col { min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero wrap">
+  <div class="badge">⚡ Первым 20 — скидка 50% навсегда</div>
+  <h1>Тиктокеры: вы <span class="pink">теряете деньги</span>, когда бренд «забывает» заплатить</h1>
+  <p class="sub">DealBoard показывает все ваши рекламные сделки на одной доске: кто должен, сколько, и кто молчит. Больше никаких заметок в телефоне.</p>
+</section>
+
+<section class="wrap">
+  <div class="cta-box">
+    <div class="price"><span class="old-price">$15</span>$7 <small>/ месяц навсегда</small></div>
+    <div class="limited">Осталось 17 мест из 20</div>
+    <!-- ЗАМЕНИТЕ ССЫЛКУ НИЖЕ на вашу ссылку предзаказа (Gumroad / Lemon Squeezy / Boosty) -->
+    <a class="btn" href="https://ВАША-ССЫЛКА-НА-ОПЛАТУ">Забронировать за $7</a>
+    <a class="btn-secondary" href="#faq">Остались вопросы?</a>
+    <div class="note">Плата только при запуске · Можно отказаться в любой момент</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <p class="board-title">Вся ваша реклама — одна доска</p>
+  <p class="board-sub">Так это выглядит внутри. Вы просто двигаете карточку слева направо.</p>
+  <div class="board">
+    <div class="col">
+      <h3>Переговоры</h3>
+      <div class="card"><b>GlowSkin</b><span>Интеграция · $400</span></div>
+      <div class="card alert"><b>FitTea</b><span>Молчит 5 дней — напомнить!</span></div>
+    </div>
+    <div class="col">
+      <h3>Снять видео</h3>
+      <div class="card"><b>SnackBox</b><span>Дедлайн в субботу</span></div>
+    </div>
+    <div class="col">
+      <h3>Жду оплату</h3>
+      <div class="card alert"><b>UrbanWear</b><span>$700 · просрочен на 9 дней</span></div>
+      <div class="card ok"><b>CoffeeLab</b><span>$250 · оплачено ✅</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="features wrap">
+  <div class="feature"><div class="emoji">⏰</div><div><b>Напоминания о дедлайнах</b><p>Приложение само скажет: «завтра сдавать видео SnackBox». Больше никаких сорванных сроков.</p></div></div>
+  <div class="feature"><div class="emoji">💸</div><div><b>Не забудете выбить оплату</b><p>Бренд молчит 5 дней? Видите это красным на доске. Потерянные инвойсы — это потерянные деньги.</p></div></div>
+  <div class="feature"><div class="emoji">🧾</div><div><b>Счёт в два клика</b><p>Выставите счёт бренду прямо из карточки сделки. Он платит картой по ссылке.</p></div></div>
+  <div class="feature"><div class="emoji">💵</div><div><b>Калькулятор цены</b><p>Подскажет, сколько просить за интеграцию при ваших подписчиках и охватах.</p></div></div>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2>Частые вопросы</h2>
+  <details>
+    <summary>Что нужно, чтобы начать?</summary>
+    <p>Только почта. Ничего устанавливать не надо — работает в браузере на телефоне и компьютере.</p>
+  </details>
+  <details>
+    <summary>Зачем платить, если есть заметки?</summary>
+    <p>Заметки не напоминают сами. Одна забытая оплата от бренда обычно стоит дороже, чем несколько лет подписки.</p>
+  </details>
+  <details>
+    <summary>Почему мне доверять предзаказ?</summary>
+    <p>Вы ничего не платите сейчас — просто бронируете цену $7/мес навсегда вместо $15. Списание начнётся только при запуске, отказаться можно в один клик.</p>
+  </details>
+  <details>
+    <summary>Когда запуск?</summary>
+    <p>Первую версию делаем сейчас с криейтерами, которые забронировали место. Они получат доступ первыми и повлияют на то, каким будет приложение.</p>
+  </details>
+</section>
+
+<div class="footer">DealBoard · Вопросы — пишите: <span style="color:#b8b8c4">ВАШ-КОНТАКТ</span></div>
+
+</body>
+</html>
